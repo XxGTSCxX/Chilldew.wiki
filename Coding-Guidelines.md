@@ -14,9 +14,9 @@ Use the final keyword for classes and structs that are not meant to be inherited
 	// Class implementations here
 };`
 
+## Read-Only Strings [Soft Rule]
+Use std::string_view for function parameters that are intended to be a read-only string. For example, if your function is taking a char const* or a std::string const&, likelihood is that you can replace it with std::string_view instead.
 
-# Formatting
-## Functions [Soft Rule]
-Functions should use capital letters for the first letter in the word, and small letters for the remaining letters.
+The main motivation for this is because std::string_view has useful interfaces such as substr, find, etc. that std::string has without all of the deep copying going on (so substr is an O(1) operation unlike std::string’s O(n)). It also allows the function to take in both char const* and std::string without any hassle.
 
-Example:	``void FunctionName();``
+For a more in-depth explanation, you can read it in [this article](https://www.modernescpp.com/index.php/c-17-avoid-copying-with-std-string-view).
